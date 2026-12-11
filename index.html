@@ -1,183 +1,591 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f5f0">
-  <meta name="description" content="Portfolio of Mariyam Bin Ayan — technical support, network operations, data reporting, and applied engineering projects in Dhaka, Bangladesh.">
-  <title>Mariyam Bin Ayan — Technical Support &amp; Operations</title>
-  <link rel="icon" href="img/ayan-portrait.jpg" type="image/jpeg">
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mariyam Bin Ayan — Technical Support Engineer & Data Analyst</title>
+<meta name="claude:search" content="A personal portfolio website for a technical support engineer and data analyst. Visitors switch between two career tracks, which changes the summary, highlighted skills and downloadable CV. It has a dark, modern layout with an experience timeline, projects, research publications, awards and a contact section. Similar to a developer resume site or online CV.">
+<meta name="description" content="Mariyam Bin Ayan — Technical Support Engineer (IT, networking, telecom NOC) and Data Analyst (Excel, SQL, Power BI) based in Dhaka, Bangladesh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{--bg:#0b1020;--bg2:#111833;--card:#141c3a;--line:#243058;--tx:#e8ecf8;--mut:#9aa6c7;--acc:#38d9a9;--acc2:#6ea8fe;--warn:#ffc078;--shadow:0 10px 30px rgba(0,0,0,.35)}
+[data-theme=light]{--bg:#f6f8fc;--bg2:#eef2fa;--card:#fff;--line:#dde3f0;--tx:#131a2e;--mut:#56617d;--acc:#0ca678;--acc2:#3b6fd8;--warn:#d9480f;--shadow:0 10px 30px rgba(20,30,60,.08)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;transition:background .3s,color .3s}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.2}a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}.mono{font-family:"JetBrains Mono",monospace}
+section{padding:88px 0}.eyebrow{font:500 .8rem "JetBrains Mono",monospace;color:var(--acc);letter-spacing:.12em;text-transform:uppercase}
+.h2{font-size:clamp(1.7rem,3vw,2.3rem);margin:.35rem 0 2.2rem}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.btn{display:inline-flex;align-items:center;gap:.55rem;padding:.8rem 1.25rem;border-radius:10px;font-weight:600;font-size:.95rem;border:1px solid var(--line);cursor:pointer;background:transparent;color:var(--tx);transition:.2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--acc)}.btn.pri{background:var(--acc);color:#06281d;border-color:var(--acc)}
+.tag{display:inline-block;font-size:.75rem;padding:.2rem .6rem;border-radius:99px;background:var(--bg2);border:1px solid var(--line);color:var(--mut)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="nav-wrap">
-      <a class="wordmark" href="#top" aria-label="Mariyam Bin Ayan, home"><span class="wordmark-mark">A</span><span>Mariyam Bin Ayan</span></a>
-      <nav aria-label="Main navigation">
-        <a href="#profile">Profile</a>
-        <a href="#experience">Experience</a>
-        <a href="#work">Selected work</a>
-        <a href="#education">Education</a>
-      </nav>
-      <a class="nav-contact" href="mailto:mariyambinayan@gmail.com">Get in touch <span aria-hidden="true">↗</span></a>
+
+<!-- ============ NAV ============ -->
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:1rem}
+.logo{font:700 1.2rem "Space Grotesk";display:flex;align-items:center;gap:.5rem}.logo b{color:var(--acc)}
+.links{display:flex;gap:1.4rem;font-size:.9rem;color:var(--mut)}.links a:hover,.links a.active{color:var(--tx)}
+.links a.active{box-shadow:0 2px 0 var(--acc)}
+.navr{display:flex;align-items:center;gap:.5rem}.ib{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);cursor:pointer}
+#menuBtn{display:none}
+@media(max-width:900px){.links{position:fixed;top:64px;left:0;right:0;flex-direction:column;background:var(--bg);padding:1.2rem 22px;border-bottom:1px solid var(--line);display:none}.links.open{display:flex}#menuBtn{display:inline-block}}
+</style>
+<nav class="nav"><div class="wrap">
+  <a href="#home" class="logo"><span class="mono">&lt;</span>Ayan<b>.</b><span class="mono">/&gt;</span></a>
+  <div class="links" id="links">
+    <a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#research">Research</a><a href="#awards">Awards</a><a href="#contact">Contact</a>
+  </div>
+  <div class="navr">
+    <button class="ib" id="themeBtn" aria-label="Toggle theme"><i class="fa-solid fa-sun"></i></button>
+    <button class="ib" id="menuBtn" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</div></nav>
+
+<!-- ============ HERO ============ -->
+<style>
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:110px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 400px at 85% 20%,color-mix(in srgb,var(--acc2) 18%,transparent),transparent),radial-gradient(500px 400px at 10% 90%,color-mix(in srgb,var(--acc) 14%,transparent),transparent);pointer-events:none}
+.hgrid{display:grid;grid-template-columns:1.25fr .75fr;gap:3rem;align-items:center;position:relative}
+.switch{display:inline-flex;padding:4px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin-bottom:1.6rem}
+.switch button{border:0;background:transparent;color:var(--mut);padding:.55rem 1rem;border-radius:9px;font:600 .85rem Inter;cursor:pointer;display:flex;gap:.45rem;align-items:center}
+.switch button.on{background:var(--acc);color:#06281d}
+.avail{display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:var(--mut);margin-bottom:1rem}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 var(--acc);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.hero h1{font-size:clamp(2.4rem,5.5vw,4rem);letter-spacing:-.02em}.hero h1 span{color:var(--acc)}
+.typed{font:500 clamp(1.05rem,2vw,1.35rem) "JetBrains Mono";color:var(--acc2);margin:.8rem 0 1.2rem;min-height:1.8em}
+.typed::after{content:"▌";animation:blink 1s steps(1) infinite;color:var(--acc)}@keyframes blink{50%{opacity:0}}
+.lead{color:var(--mut);max-width:600px;font-size:1.05rem;margin-bottom:1.8rem}
+.ctas{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.8rem}
+.soc{display:flex;flex-wrap:wrap;gap:.6rem}.soc a{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--mut);transition:.2s}.soc a:hover{color:var(--acc);border-color:var(--acc);transform:translateY(-2px)}
+.photo{position:relative;aspect-ratio:4/5;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(145deg,var(--card),var(--bg2));box-shadow:var(--shadow)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.ph{position:absolute;inset:0;display:none;place-items:center;text-align:center;color:var(--mut);font-size:.8rem}.ph b{display:block;font:700 4rem "Space Grotesk";color:var(--acc);opacity:.8}
+.photo.noimg .ph{display:grid}.photo.noimg img{display:none}
+.badge{position:absolute;left:-18px;bottom:28px;padding:.75rem 1rem;display:flex;gap:.7rem;align-items:center;font-size:.85rem}
+.badge i{color:var(--acc);font-size:1.3rem}
+@media(max-width:900px){.hgrid{grid-template-columns:1fr}.photo{max-width:320px;margin:0 auto;order:-1}.badge{left:10px}}
+</style>
+<header class="hero" id="home"><div class="wrap hgrid">
+  <div>
+    <div class="switch" role="tablist" aria-label="Choose career track">
+      <button data-role="support" class="on"><i class="fa-solid fa-network-wired"></i>Tech Support &amp; NOC</button>
+      <button data-role="data"><i class="fa-solid fa-chart-column"></i>Data Analyst</button>
     </div>
-  </header>
+    <div class="avail"><span class="dot"></span>Open to full-time roles · Dhaka, Bangladesh</div>
+    <h1>Hi, I'm <span>Mariyam Bin Ayan</span></h1>
+    <div class="typed" id="typed"></div>
+    <p class="lead" data-r="lead"></p>
+    <div class="ctas">
+      <a class="btn pri" id="cvBtn" href="#" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down"></i><span>Download CV</span></a>
+      <a class="btn" href="#contact"><i class="fa-regular fa-paper-plane"></i>Get in touch</a>
+    </div>
+    <div class="soc" id="socHero"></div>
+  </div>
+  <div class="photo" id="p1">
+    <img src="Ayan1.jpg" alt="Portrait of Mariyam Bin Ayan" onerror="this.parentNode.classList.add('noimg')">
+    <div class="ph"><div><b>MA</b>Ayan1.jpg</div></div>
+    <div class="badge card"><i class="fa-solid fa-award"></i><div><strong>8 publications</strong><br><span style="color:var(--mut)">IEEE · Elsevier · T&amp;F</span></div></div>
+  </div>
+</div></header>
 
-  <main id="main">
-    <section class="hero section-shell" id="top" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot"></span> Dhaka, Bangladesh <span class="eyebrow-divider">/</span> Open to relevant opportunities</p>
-        <h1 id="hero-title">Technical support.<br><em>Clear thinking.</em><br>Reliable systems.</h1>
-        <p class="hero-summary">I help people and teams resolve technology issues, keep networks running, and turn operational data into useful reporting.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#experience">Explore my experience <span aria-hidden="true">↓</span></a>
-          <a class="text-link" href="mailto:mariyambinayan@gmail.com">mariyambinayan@gmail.com <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="focus-tags" aria-label="Areas of focus">
-          <span>IT support</span><span>Network operations</span><span>Data reporting</span><span>Embedded systems</span>
-        </div>
-      </div>
-      <aside class="hero-card" aria-label="Professional profile">
-        <div class="portrait-frame"><img src="img/ayan-portrait.jpg" alt="Mariyam Bin Ayan" fetchpriority="high"></div>
-        <div class="hero-card-caption"><div><span class="caption-label">COMPUTER SCIENCE &amp; ENGINEERING</span><strong>Technical Support Engineer</strong></div><span class="caption-number">01</span></div>
-        <div class="hero-card-stamp" aria-hidden="true">CURIOUS<br>BY DESIGN</div>
-      </aside>
-      <div class="hero-index" aria-hidden="true">01 / 04</div>
-    </section>
+<!-- ============ STATS ============ -->
+<style>
+.stats{padding:0 0 30px}.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.stat{padding:1.4rem 1.2rem 1.1rem;text-align:center;cursor:pointer;color:var(--tx);font:inherit;position:relative;overflow:hidden}
+.stat.in{transition:transform .25s,border-color .25s,box-shadow .25s,opacity .7s}
+.stat.in:hover{transform:translateY(-5px);border-color:var(--acc);box-shadow:0 14px 34px color-mix(in srgb,var(--acc) 22%,transparent)}
+.stat::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--acc),var(--acc2));transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.stat.on::after,.stat:hover::after{transform:scaleX(1)}.stat.on{border-color:var(--acc)}
+.stat .si{color:var(--acc2);font-size:1.1rem;margin-bottom:.35rem;display:block}
+.stat .n{font:700 2.2rem "Space Grotesk";color:var(--acc)}.stat .l{color:var(--mut);font-size:.85rem}
+.stat .hint{display:inline-flex;gap:.35rem;align-items:center;margin-top:.55rem;font:500 .7rem "JetBrains Mono";color:var(--mut);opacity:.85}
+.stat .hint i{transition:transform .3s}.stat.on .hint i{transform:rotate(180deg)}
+.sdet{margin-top:1rem;padding:1.4rem 1.5rem;animation:sdIn .35s}.sdet[hidden]{display:none}
+@keyframes sdIn{from{opacity:0;transform:translateY(-8px)}}
+.sdet h3{font-size:1.05rem;margin-bottom:.35rem}.sdet .sub{color:var(--mut);font-size:.88rem;margin-bottom:1rem}
+.bars .br{display:grid;grid-template-columns:170px 1fr;gap:.8rem;align-items:center;margin:.55rem 0;font-size:.88rem}
+.bars .br small{display:block;color:var(--mut);font:500 .72rem "JetBrains Mono"}
+.bars .trk{position:relative;height:28px;background:var(--bg2);border-radius:8px;border:1px solid var(--line)}
+.bars .fill{position:absolute;top:2px;bottom:2px;border:0;border-radius:6px;background:linear-gradient(90deg,var(--acc),var(--acc2));transform-origin:left;animation:grow .9s ease-out both;cursor:pointer;display:flex;align-items:center;padding:0 .5rem;font:600 .7rem "JetBrains Mono";color:#06281d;white-space:nowrap;overflow:hidden}
+.bars .fill:hover{filter:brightness(1.12)}@keyframes grow{from{transform:scaleX(0)}}
+.axis{display:grid;grid-template-columns:170px 1fr;gap:.8rem;font:500 .7rem "JetBrains Mono";color:var(--mut)}.axis div{display:flex;justify-content:space-between}
+.lk{display:inline-flex;gap:.5rem;align-items:center;padding:.5rem .85rem;margin:0 .5rem .5rem 0;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--tx);font:500 .87rem Inter;cursor:pointer;transition:.2s}
+.lk:hover{border-color:var(--acc);transform:translateY(-2px)}.lk i{color:var(--acc)}.lk small{color:var(--mut);font-size:.75rem}.lk b{color:var(--acc);font-weight:700}
+@media(max-width:700px){.sgrid{grid-template-columns:repeat(2,1fr)}.bars .br,.axis{grid-template-columns:1fr;gap:.25rem}}
+</style>
+<div class="stats"><div class="wrap">
+  <div class="sgrid">
+    <button class="stat card reveal" data-k="exp" aria-expanded="false" aria-controls="sdet"><i class="fa-solid fa-briefcase si"></i><div class="n" data-count="2" data-suf="+">0</div><div class="l">Years professional experience</div><span class="hint">Tap to explore <i class="fa-solid fa-chevron-down"></i></span></button>
+    <button class="stat card reveal" data-k="co" aria-expanded="false" aria-controls="sdet"><i class="fa-solid fa-building si"></i><div class="n" data-count="3">0</div><div class="l">Companies: IT, data &amp; telecom</div><span class="hint">Tap to explore <i class="fa-solid fa-chevron-down"></i></span></button>
+    <button class="stat card reveal" data-k="pub" aria-expanded="false" aria-controls="sdet"><i class="fa-solid fa-book-open si"></i><div class="n" data-count="8">0</div><div class="l">Research publications</div><span class="hint">Tap to explore <i class="fa-solid fa-chevron-down"></i></span></button>
+    <button class="stat card reveal" data-k="live" aria-expanded="false" aria-controls="sdet"><i class="fa-solid fa-rocket si"></i><div class="n" data-count="5">0</div><div class="l">Live products &amp; sites built</div><span class="hint">Tap to explore <i class="fa-solid fa-chevron-down"></i></span></button>
+  </div>
+  <div class="sdet card" id="sdet" hidden aria-live="polite"></div>
+</div></div>
 
-    <section class="intro-band" id="profile" aria-labelledby="profile-title">
-      <div class="section-shell intro-grid">
-        <div class="section-kicker"><span>01</span><span>Profile</span></div>
-        <div class="intro-main">
-          <p class="eyebrow">A practical, people-first approach</p>
-          <h2 id="profile-title">I work where <em>technology</em><br class="desktop-break"> meets everyday operations.</h2>
-          <p class="body-large">With a B.Sc. in Computer Science and Engineering, I’ve worked across office IT support, telecom NOC operations, and client reporting. I’m comfortable investigating a problem, communicating clearly with the person affected, and following through until the work is resolved.</p>
-        </div>
-        <div class="profile-aside">
-          <div class="profile-stat"><strong>3</strong><span>professional roles<br>across IT and reporting</span></div>
-          <div class="profile-stat"><strong>1st</strong><span>DIU IoT Fest<br>award, 2023</span></div>
-          <a class="inline-link" href="https://linkedin.com/in/i-h-ayan" target="_blank" rel="noreferrer">View LinkedIn profile <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
+<!-- ============ ABOUT ============ -->
+<style>
+.agrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem;align-items:center}
+.agrid .photo{aspect-ratio:1/1}
+.about p{color:var(--mut);margin-bottom:1rem}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1.4rem}
+.fact{padding:.9rem 1rem;display:flex;gap:.7rem;align-items:center;font-size:.9rem}.fact i{color:var(--acc);width:18px}
+.hl{margin-top:1.4rem;padding:1.2rem 1.3rem;border-left:3px solid var(--acc)}
+.hl h3{font-size:1rem;margin-bottom:.6rem}.hl ul{list-style:none;color:var(--mut);font-size:.93rem}.hl li{padding:.2rem 0 .2rem 1.4rem;position:relative}.hl li::before{content:"▹";position:absolute;left:0;color:var(--acc)}
+@media(max-width:900px){.agrid{grid-template-columns:1fr}.agrid .photo{max-width:340px}.facts{grid-template-columns:1fr}}
+</style>
+<section id="about"><div class="wrap agrid">
+  <div class="photo reveal" id="p2">
+    <img src="Ayan2.jpg" alt="Mariyam Bin Ayan at work" onerror="this.parentNode.classList.add('noimg')">
+    <div class="ph"><div><b>MA</b>Ayan2.jpg</div></div>
+  </div>
+  <div class="about reveal">
+    <div class="eyebrow">About me</div>
+    <h2 class="h2">Engineer who keeps systems running and turns data into decisions</h2>
+    <p data-r="about"></p>
+    <p>I hold a B.Sc. in Computer Science &amp; Engineering from Daffodil International University. Before industry I led a student robotics team, won university IoT and robotics competitions, and co-authored machine-learning research published by IEEE, Elsevier and Taylor &amp; Francis. In 2026 I founded <a class="in-link" href="https://safecore-store.vercel.app/" target="_blank" rel="noopener">SafeCore Store</a>, an e-commerce business for CCTV and networking products. I also built <a class="in-link" href="https://bachelor-api.vercel.app/" target="_blank" rel="noopener">Bachelor Hub</a> and an <a class="in-link" href="https://ayan3279.github.io/TechNexa/" target="_blank" rel="noopener">internal work tool</a> that is now widely used at Tech Nexa.</p>
+    <div class="hl card"><h3 data-r="hlTitle"></h3><ul data-r="hl"></ul></div>
+    <div class="facts">
+      <div class="fact card"><i class="fa-solid fa-location-dot"></i>Mirpur-11, Dhaka</div>
+      <div class="fact card"><i class="fa-solid fa-graduation-cap"></i>B.Sc. CSE, DIU (2024)</div>
+      <div class="fact card"><i class="fa-solid fa-language"></i>Bangla · English · Hindi (conv.)</div>
+      <div class="fact card"><i class="fa-solid fa-briefcase"></i>Open to work</div>
+    </div>
+  </div>
+</div></section>
 
-    <section class="experience-section section-shell" id="experience" aria-labelledby="experience-title">
-      <div class="section-heading">
-        <div class="section-kicker"><span>02</span><span>Experience</span></div>
-        <div><p class="eyebrow">Work that shaped my practice</p><h2 id="experience-title">Experience, in context.</h2></div>
-        <p class="heading-note">Hands-on support, careful monitoring, and accurate client reporting.</p>
-      </div>
-      <div class="timeline">
-        <article class="timeline-item">
-          <div class="timeline-date">Jun 2026 — Sep 2026</div><div class="timeline-marker" aria-hidden="true"></div>
-          <div class="timeline-content"><div class="role-line"><div><h3>Technical Support Engineer</h3><p class="company">EicraSoft Limited <span>· Dhaka</span></p></div><span class="role-type">IT SUPPORT</span></div>
-            <ul><li>Configured and managed network switches and other devices to support reliable office connectivity.</li><li>Handled day-to-day office IT and resolved hardware, software, and network issues.</li></ul>
-            <div class="chips"><span>End-user support</span><span>Network devices</span><span>Troubleshooting</span></div>
-          </div>
-        </article>
-        <article class="timeline-item">
-          <div class="timeline-date">May 2025 — May 2026</div><div class="timeline-marker" aria-hidden="true"></div>
-          <div class="timeline-content"><div class="role-line"><div><h3>Data Artist (Associate)</h3><p class="company">Catalyst Solution</p></div><span class="role-type">DATA &amp; REPORTING</span></div>
-            <ul><li>Prepared analysis and client reports, using Excel lookup functions and INDEX-MATCH to consolidate and cross-check datasets.</li><li>Automated repeat formatting and reporting tasks with Excel macros for consistent, client-ready deliverables.</li></ul>
-            <div class="chips"><span>Advanced Excel</span><span>Reporting</span><span>Data quality</span></div>
-          </div>
-        </article>
-        <article class="timeline-item">
-          <div class="timeline-date">Nov 2024 — May 2025</div><div class="timeline-marker" aria-hidden="true"></div>
-          <div class="timeline-content"><div class="role-line"><div><h3>Technical Support Engineer (NOC)</h3><p class="company">Tech Nexa</p></div><span class="role-type">NETWORK OPERATIONS</span></div>
-            <ul><li>Monitored A2P SMS traffic routes using 5G_SMS and VOS3000 soft-switch platforms to support route availability and message delivery.</li><li>Used SQL to query and analyze database operations for traffic monitoring and reporting.</li></ul>
-            <div class="chips"><span>NOC monitoring</span><span>SQL</span><span>Telecom operations</span></div>
-          </div>
-        </article>
-        <article class="timeline-item">
-          <div class="timeline-date">Jun 2022 — Dec 2023</div><div class="timeline-marker" aria-hidden="true"></div>
-          <div class="timeline-content"><div class="role-line"><div><h3>Team Leader</h3><p class="company">Circuit Failure <span>· Student engineering team</span></p></div><span class="role-type">ENGINEERING</span></div>
-            <ul><li>Led a student team designing and building robotics and embedded-systems projects for thesis students; presented work at innovation exhibitions.</li></ul>
-            <div class="chips"><span>Team leadership</span><span>Robotics</span><span>Prototyping</span></div>
-          </div>
-        </article>
-      </div>
-    </section>
+<!-- ============ EXPERIENCE ============ -->
+<style>
+#experience{background:var(--bg2)}
+.tl{position:relative;padding-left:28px}.tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.job{position:relative;padding:1.4rem 1.5rem;margin-bottom:1.2rem;transition:.25s}
+.job::before{content:"";position:absolute;left:-28px;top:1.7rem;width:16px;height:16px;border-radius:50%;background:var(--bg2);border:3px solid var(--line)}
+.job.focus{border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}.job.focus::before{border-color:var(--acc)}
+.job.dim{opacity:.62}
+.jh{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.4rem 1rem;align-items:baseline}
+.jh h3{font-size:1.15rem}.jh .when{font:500 .8rem "JetBrains Mono";color:var(--acc)}
+.co{color:var(--acc2);font-weight:500;margin:.15rem 0 .7rem;font-size:.95rem}
+.job ul{list-style:none;color:var(--mut);font-size:.94rem}.job li{padding:.2rem 0 .2rem 1.3rem;position:relative}.job li::before{content:"▹";position:absolute;left:0;color:var(--acc)}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.8rem}
+.in-link{color:var(--acc);font-weight:600;border-bottom:1px dashed var(--acc)}.in-link:hover{border-bottom-style:solid}
+.job.flash{box-shadow:0 0 0 3px var(--acc)}
+</style>
+<section id="experience"><div class="wrap">
+  <div class="eyebrow reveal">Career</div>
+  <h2 class="h2 reveal">Professional experience</h2>
+  <div class="tl" id="jobs"></div>
+</div></section>
 
-    <section class="capabilities-section" aria-labelledby="capabilities-title">
-      <div class="section-shell">
-        <div class="section-heading section-heading-light">
-          <div class="section-kicker"><span>03</span><span>Capabilities</span></div>
-          <div><p class="eyebrow">A grounded technical toolkit</p><h2 id="capabilities-title">How I contribute.</h2></div>
-          <p class="heading-note">Skills presented as working knowledge, not self-assigned scores.</p>
-        </div>
-        <div class="capability-grid">
-          <article class="capability-card"><span class="card-index">A / 01</span><div class="capability-icon" aria-hidden="true">⌘</div><h3>IT support &amp; troubleshooting</h3><p>Day-to-day office IT, hardware and software diagnostics, and practical issue resolution.</p><div class="chips"><span>Hardware</span><span>Software</span><span>Office IT</span></div></article>
-          <article class="capability-card"><span class="card-index">A / 02</span><div class="capability-icon" aria-hidden="true">⌁</div><h3>Networking &amp; NOC</h3><p>Network device configuration, connectivity troubleshooting, and telecom traffic monitoring.</p><div class="chips"><span>TCP/IP</span><span>DHCP</span><span>5G_SMS</span><span>VOS3000</span></div></article>
-          <article class="capability-card"><span class="card-index">A / 03</span><div class="capability-icon" aria-hidden="true">▥</div><h3>Data &amp; reporting</h3><p>Dataset checks, client reporting, and repeatable spreadsheet workflows backed by SQL.</p><div class="chips"><span>Excel macros</span><span>INDEX-MATCH</span><span>SQL</span><span>Power BI</span></div></article>
-          <article class="capability-card"><span class="card-index">A / 04</span><div class="capability-icon" aria-hidden="true">◉</div><h3>Embedded &amp; IoT</h3><p>Academic and team projects spanning robotics, embedded systems, and connected devices.</p><div class="chips"><span>C++</span><span>Python</span><span>IoT</span><span>Robotics</span></div></article>
-        </div>
-      </div>
-    </section>
+<!-- ============ SKILLS ============ -->
+<style>
+.skgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.1rem}
+.sk{padding:1.4rem;transition:.3s}.sk.focus{border-color:var(--acc)}
+.sk h3{font-size:1.05rem;display:flex;gap:.6rem;align-items:center;margin-bottom:.9rem}.sk h3 i{color:var(--acc);width:20px}
+.sk .chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{font-size:.82rem;padding:.3rem .7rem;border-radius:8px;background:var(--bg2);border:1px solid var(--line)}
+.sk.focus .chip{border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
+.prim{font:500 .7rem "JetBrains Mono";color:#06281d;background:var(--acc);padding:.15rem .5rem;border-radius:6px;margin-left:auto}
+</style>
+<section id="skills"><div class="wrap">
+  <div class="eyebrow reveal">Toolkit</div>
+  <h2 class="h2 reveal">Skills &amp; technologies</h2>
+  <div class="skgrid" id="skills-grid"></div>
+</div></section>
 
-    <section class="work-section section-shell" id="work" aria-labelledby="work-title">
-      <div class="section-heading">
-        <div class="section-kicker"><span>04</span><span>Selected work</span></div>
-        <div><p class="eyebrow">Projects, research &amp; applied learning</p><h2 id="work-title">Built, analyzed, shared.</h2></div>
-        <p class="heading-note">A selection across operations, engineering, software, and research.</p>
-      </div>
-      <div class="project-grid">
-        <article class="project-card project-featured">
-          <div class="project-art art-ops" aria-hidden="true"><div class="ops-screen"><div class="screen-top"><i></i><i></i><i></i><span>NETWORK STATUS</span></div><div class="screen-row"><b></b><span>CORE ROUTE</span><strong>ACTIVE</strong></div><div class="screen-row"><b></b><span>SMS TRAFFIC</span><strong>MONITORED</strong></div><div class="signal-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><span class="art-label">OPERATIONS / 01</span></div>
-          <div class="project-copy"><p class="project-category">NETWORK OPERATIONS</p><h3>Telecom NOC &amp; route monitoring</h3><p>Monitored A2P SMS traffic in 5G_SMS and VOS3000, and used SQL to support traffic analysis and reporting.</p><div class="project-meta"><span>Tech Nexa</span><span>2024 — 2025</span></div></div>
-        </article>
-        <article class="project-card">
-          <div class="project-art art-data" aria-hidden="true"><div class="data-sheet"><div class="sheet-head"><span>REPORT / 05</span><span>EXCEL</span></div><div class="sheet-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sheet-note">LOOKUP → CHECK → REPORT</div></div><span class="art-label">DATA / 02</span></div>
-          <div class="project-copy"><p class="project-category">DATA &amp; REPORTING</p><h3>Client reporting workflows</h3><p>Consolidated client datasets with Excel lookup functions and automated repeated formatting with macros.</p><div class="project-meta"><span>Catalyst Solution</span><span>2025 — 2026</span></div></div>
-        </article>
-        <article class="project-card">
-          <div class="project-art art-robot" aria-hidden="true"><div class="robot-stage"><span class="node n1"></span><span class="node n2"></span><span class="node n3"></span><span class="node n4"></span><span class="arm-line l1"></span><span class="arm-line l2"></span><span class="arm-line l3"></span><span class="base-line"></span><span class="robot-caption">4DOF / PROTOTYPE</span></div><span class="art-label">ENGINEERING / 03</span></div>
-          <div class="project-copy"><p class="project-category">ROBOTICS &amp; EMBEDDED SYSTEMS</p><h3>Student-built engineering projects</h3><p>With Circuit Failure, led hands-on projects including a humanoid robot, 4DOF arm, home automation system, and CNC drawing machine.</p><div class="project-meta"><span>Circuit Failure</span><span>2022 — 2023</span></div></div>
-        </article>
-        <article class="project-card project-research">
-          <div class="project-art art-research" aria-hidden="true"><div class="research-cover"><span>FIELD DATA / 2024</span><div class="leaf-mark"><i></i><i></i><i></i><i></i></div><strong>Eggplant<br>plant disease<br>image dataset</strong><small>COMPUTER VISION · AGRICULTURE</small></div><span class="art-label">RESEARCH / 04</span></div>
-          <div class="project-copy"><p class="project-category">CO-AUTHORED DATASET</p><h3>Eggplant disease image dataset</h3><p>Contributed to a published research dataset for agricultural disease detection, with original and augmented images.</p><div class="project-meta"><span>Mendeley Data</span><a href="https://data.mendeley.com/datasets/5drkk544k8/1" target="_blank" rel="noreferrer">View dataset <span aria-hidden="true">↗</span></a></div></div>
-        </article>
-      </div>
-      <div class="web-projects">
-        <div><p class="project-category">ALSO IN MY PROJECT HISTORY</p><h3>Software and web projects</h3></div>
-        <a href="https://bachelor-api.vercel.app/" target="_blank" rel="noreferrer"><span><strong>Bachelor Hub</strong><small>Shared-living expense management app</small></span><span class="external-arrow" aria-hidden="true">↗</span></a>
-        <a href="https://safecore-store.vercel.app" target="_blank" rel="noreferrer"><span><strong>SafeCore Store</strong><small>E-commerce for networking &amp; CCTV products</small></span><span class="external-arrow" aria-hidden="true">↗</span></a>
-      </div>
-    </section>
+<!-- ============ PROJECTS ============ -->
+<style>
+#projects{background:var(--bg2)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.2rem}
+.proj{padding:1.5rem;display:flex;flex-direction:column;transition:.25s}.proj:hover{transform:translateY(-4px);border-color:var(--acc)}
+.pico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc);font-size:1.2rem;margin-bottom:1rem}
+.proj h3{font-size:1.15rem;margin-bottom:.3rem}.proj .k{font:500 .75rem "JetBrains Mono";color:var(--acc2);margin-bottom:.7rem}
+.proj p{color:var(--mut);font-size:.93rem;flex:1}
+.plinks{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;margin-top:1rem}.plink:hover{text-decoration:underline}.plink{font-weight:600;font-size:.9rem;color:var(--acc);display:inline-flex;gap:.4rem;align-items:center}
+.live{font:500 .7rem "JetBrains Mono";color:var(--acc);border:1px solid var(--acc);padding:.1rem .45rem;border-radius:6px;margin-left:.4rem;vertical-align:middle}
+</style>
+<section id="projects"><div class="wrap">
+  <div class="eyebrow reveal">Selected work</div>
+  <h2 class="h2 reveal">Projects &amp; ventures</h2>
+  <div class="pgrid" id="proj"></div>
+</div></section>
 
-    <section class="research-strip" aria-labelledby="research-title">
-      <div class="section-shell research-grid">
-        <div class="section-kicker"><span>05</span><span>Research</span></div>
-        <div><p class="eyebrow">Selected co-authored publications</p><h2 id="research-title">Research that connects systems to real problems.</h2></div>
-        <ul class="publication-list">
-          <li><span>2025</span><div><strong>Predicting Dengue Fever Outbreaks Using Advanced Machine Learning and Deep Learning Models</strong><small>Co-author · Applied machine learning</small></div></li>
-          <li><span>2024</span><div><strong>IoT-LAB: A Design of IoT Based Secure Smart Lab</strong><small>Co-author · Internet of Things</small></div></li>
-          <li><span>2024</span><div><strong>Eggplant Dataset for Agricultural Research and Disease Detection</strong><small>Co-author · <a href="https://doi.org/10.17632/5drkk544k8.1" target="_blank" rel="noreferrer">Published dataset / DOI ↗</a></small></div></li>
-        </ul>
-      </div>
-    </section>
+<!-- ============ RESEARCH ============ -->
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}
+.filters button{padding:.45rem .95rem;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);cursor:pointer;font:500 .85rem Inter}
+.filters button.on{background:var(--acc);color:#06281d;border-color:var(--acc)}
+.pub{padding:1.2rem 1.4rem;margin-bottom:.9rem;display:grid;grid-template-columns:auto 1fr auto;gap:1.1rem;align-items:center}
+.pub .yr{font:600 .85rem "JetBrains Mono";color:var(--acc);writing-mode:horizontal-tb}
+.pub h3{font-size:1rem;font-family:Inter;font-weight:600}.pub .au{color:var(--mut);font-size:.83rem;margin-top:.25rem}.pub .au b{color:var(--tx);font-weight:600}
+.pub .ven{font:500 .75rem "JetBrains Mono";color:var(--acc2);margin-top:.3rem}
+.pub a{color:var(--acc);font-size:.85rem;white-space:nowrap}
+@media(max-width:700px){.pub{grid-template-columns:1fr;gap:.4rem}}
+</style>
+<section id="research"><div class="wrap">
+  <div class="eyebrow reveal">Research</div>
+  <h2 class="h2 reveal">Publications &amp; datasets</h2>
+  <div class="reveal" style="display:flex;flex-wrap:wrap;gap:.7rem;margin:-1.2rem 0 1.6rem"><a class="btn" href="https://scholar.google.com/citations?user=hpNZ9ioAAAAJ&amp;hl=en" target="_blank" rel="noopener"><i class="fa-brands fa-google-scholar"></i>Google Scholar profile</a><a class="btn" href="https://www.researchgate.net/profile/Mariyam-Ayan" target="_blank" rel="noopener"><i class="fa-brands fa-researchgate"></i>ResearchGate</a></div>
+  <div class="filters reveal" id="pubf"></div>
+  <div id="pubs"></div>
+</div></section>
 
-    <section class="education-section section-shell" id="education" aria-labelledby="education-title">
-      <div class="section-heading">
-        <div class="section-kicker"><span>06</span><span>Education</span></div>
-        <div><p class="eyebrow">Foundations &amp; recognition</p><h2 id="education-title">Learning, applied.</h2></div>
-      </div>
-      <div class="education-grid">
-        <article class="education-card"><span class="education-icon" aria-hidden="true">BSc</span><div><h3>B.Sc. in Computer Science and Engineering</h3><p>Daffodil International University</p><div class="education-meta"><span>Jan 2020 — Mar 2024</span><span>CGPA 3.33 / 4.00</span></div><a class="inline-link" href="https://certificate.daffodilvarsity.edu.bd/certificate/7ae70104" target="_blank" rel="noreferrer">View degree certificate <span aria-hidden="true">↗</span></a></div></article>
-        <article class="recognition-card"><p class="project-category">AWARDS &amp; CERTIFICATE</p><ul><li><span>2023</span><strong>1st Place — DIU IoT Fest</strong></li><li><span>2022</span><strong>1st Runner-up — DIU Intra-University Robotics &amp; Project Competition</strong></li><li><span>2022</span><strong>Exchange Program in Nanotechnology — Assam Down Town University</strong></li></ul></article>
-      </div>
-    </section>
+<!-- ============ AWARDS, LEADERSHIP, EDUCATION ============ -->
+<style>
+#awards{background:var(--bg2)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.col{padding:1.5rem}.col h3{font-size:1.1rem;display:flex;gap:.6rem;align-items:center;margin-bottom:1.1rem}.col h3 i{color:var(--acc)}
+.it{padding:.75rem 0;border-bottom:1px dashed var(--line)}.it:last-child{border:0}
+.it strong{display:block;font-size:.95rem}.it span{color:var(--mut);font-size:.84rem}.it em{font:normal 500 .75rem "JetBrains Mono";color:var(--acc)}
+@media(max-width:900px){.three{grid-template-columns:1fr}}
+</style>
+<section id="awards"><div class="wrap">
+  <div class="eyebrow reveal">Beyond the job</div>
+  <h2 class="h2 reveal">Awards, leadership &amp; education</h2>
+  <div class="three">
+    <div class="col card reveal"><h3><i class="fa-solid fa-trophy"></i>Awards &amp; certificates</h3>
+      <div class="it"><em>2023</em><strong>Champion, DIU IoT Fest</strong><span>Daffodil International University</span></div>
+      <div class="it"><em>2022</em><strong>1st Runner-up, DIU Intra-University Robotics &amp; Project Competition</strong><span>with team Circuit Failure</span></div>
+      <div class="it"><em>2022</em><strong>International Certificate, Nanotechnology Exchange Program</strong><span>Assam Down Town University, India</span></div>
+    </div>
+    <div class="col card reveal"><h3><i class="fa-solid fa-people-group"></i>Leadership &amp; activities</h3>
+      <div class="it"><em>2023</em><strong>Vice President, DIU Film Society</strong><span>Treasurer in 2022</span></div>
+      <div class="it"><em>2022</em><strong>Trainer, Roboment BD</strong><span>Taught robotics &amp; electronics</span></div>
+      <div class="it"><em>2022</em><strong>Circuit Designer, FabLab DIU</strong><span>Prototype circuit design</span></div>
+      <div class="it"><em>2021</em><strong>Publication Secretary, Chess Club DIU</strong><span>Also: Executive, DIU Computer &amp; Programming Club (2020)</span></div>
+    </div>
+    <div class="col card reveal"><h3><i class="fa-solid fa-graduation-cap"></i>Education</h3>
+      <div class="it"><em>2020 – 2024</em><strong>B.Sc. in Computer Science &amp; Engineering</strong><span>Daffodil International University · CGPA 3.33 / 4.00</span></div>
+      <h3 style="margin-top:1.4rem"><i class="fa-solid fa-user-check"></i>References</h3>
+      <div class="it"><strong>Ikhtiar Shahriar</strong><span>Head of Business Operation, Tech Nexa</span></div>
+      <div class="it"><strong>Dr. Md. Atiqur Rahman</strong><span>Associate Professor, CSE, East West University</span></div>
+      <div class="it"><strong>Shah Md Tanvir Siddique</strong><span>Assistant Professor, CSE, Daffodil International University</span></div>
+      <div class="it"><span>Contact details available on request.</span></div>
+    </div>
+  </div>
+</div></section>
 
-    <section class="contact-section" id="contact" aria-labelledby="contact-title">
-      <div class="section-shell contact-grid">
-        <div class="section-kicker"><span>07</span><span>Contact</span></div>
-        <div class="contact-copy"><p class="eyebrow">Let’s talk about the work</p><h2 id="contact-title">Good support starts<br>with a <em>conversation.</em></h2><p>For technical support, network operations, or data reporting opportunities, I’d be glad to connect.</p><a class="button button-light" href="mailto:mariyambinayan@gmail.com">Email Mariyam <span aria-hidden="true">↗</span></a></div>
-        <div class="contact-details"><a href="mailto:mariyambinayan@gmail.com"><span>Email</span><strong>mariyambinayan@gmail.com</strong><span aria-hidden="true">↗</span></a><a href="tel:+8801999362745"><span>Phone</span><strong>+880 1999-362-745</strong><span aria-hidden="true">↗</span></a><a href="https://linkedin.com/in/i-h-ayan" target="_blank" rel="noreferrer"><span>LinkedIn</span><strong>linkedin.com/in/i-h-ayan</strong><span aria-hidden="true">↗</span></a><a href="https://github.com/ayan3279" target="_blank" rel="noreferrer"><span>GitHub</span><strong>github.com/ayan3279</strong><span aria-hidden="true">↗</span></a></div>
+<!-- ============ CONTACT ============ -->
+<style>
+.cgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:1.5rem}
+.cinfo{padding:1.8rem}.cinfo p{color:var(--mut);margin-bottom:1.4rem}
+.crow{display:flex;gap:.9rem;align-items:center;padding:.85rem 0;border-bottom:1px solid var(--line)}.crow:last-of-type{border:0}
+.crow .ci{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
+.crow small{display:block;color:var(--mut);font-size:.78rem}.crow a,.crow span.v{font-weight:600;font-size:.95rem;word-break:break-all}
+.copy{margin-left:auto;border:1px solid var(--line);background:var(--bg2);color:var(--mut);border-radius:8px;padding:.35rem .6rem;cursor:pointer;font-size:.8rem}
+form.card{padding:1.8rem;display:grid;gap:1rem}
+label{font-size:.85rem;color:var(--mut);display:grid;gap:.35rem}
+input,textarea,select{width:100%;padding:.8rem .9rem;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--tx);font:inherit}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--acc);border-color:transparent}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+#fmsg{font-size:.88rem;color:var(--acc);min-height:1.2em}
+@media(max-width:900px){.cgrid,.row2{grid-template-columns:1fr}}
+</style>
+<section id="contact"><div class="wrap">
+  <div class="eyebrow reveal">Contact</div>
+  <h2 class="h2 reveal">Let's talk about your team</h2>
+  <div class="cgrid">
+    <div class="cinfo card reveal">
+      <p>Hiring for IT support, NOC, network operations or data analysis? Send me a message.</p>
+      <div class="crow"><div class="ci"><i class="fa-solid fa-envelope"></i></div><div><small>Email</small><a id="cEmail"></a></div><button class="copy" data-copy="email">Copy</button></div>
+      <div class="crow"><div class="ci"><i class="fa-solid fa-phone"></i></div><div><small>Phone</small><a id="cPhone"></a></div><button class="copy" data-copy="phone">Copy</button></div>
+      <div class="crow"><div class="ci"><i class="fa-brands fa-whatsapp"></i></div><div><small>WhatsApp</small><a id="cWa" target="_blank" rel="noopener">Chat on WhatsApp</a></div></div>
+      <div class="crow"><div class="ci"><i class="fa-solid fa-location-dot"></i></div><div><small>Location</small><span class="v">Mirpur-11, Dhaka, Bangladesh</span></div></div>
+      <div class="soc" id="socContact" style="margin-top:1.2rem"></div>
+    </div>
+    <form class="card reveal" id="cform">
+      <div class="row2">
+        <label>Name<input name="name" required placeholder="Your Name"></label>
+        <label>Company<input name="company" placeholder="Company name"></label>
       </div>
-    </section>
-  </main>
-  <footer class="site-footer"><div class="section-shell footer-inner"><a class="wordmark" href="#top"><span class="wordmark-mark">A</span><span>Mariyam Bin Ayan</span></a><p>Technical support · network operations · data reporting</p><a href="#top">Back to top ↑</a><small>© <span id="year">2026</span> Mariyam Bin Ayan</small></div></footer>
+      <div class="row2">
+        <label>Email<input name="email" type="email" required placeholder="you@company.com"></label>
+        <label>Regarding<select name="topic"><option>Technical Support / NOC role</option><option>Data Analyst role</option><option>Freelance / project</option><option>Other</option></select></label>
+      </div>
+      <label>Message<textarea name="message" rows="5" required placeholder="Tell me about the role…"></textarea></label>
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+      <button class="btn pri" type="submit"><i class="fa-regular fa-paper-plane"></i>Send message</button>
+      <div id="fmsg"></div>
+    </form>
+  </div>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mut);font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;align-items:center}
+#toTop{position:fixed;right:18px;bottom:18px;opacity:0;pointer-events:none;transition:.3s}#toTop.show{opacity:1;pointer-events:auto}
+</style>
+<footer><div class="wrap"><span>© <span id="yr"></span> Mariyam Bin Ayan. All rights reserved.</span></div></footer>
+<button class="ib" id="toTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<script>
+/* ================= EDIT YOUR LINKS HERE ================= */
+const CONFIG = {
+  // Contact form key from web3forms.com (free). Leave "" and the form falls back to opening the email app.
+  formKey: "0e0d7249-acd8-4896-aecd-5b6cc23a708b",
+  email: "mariyambinayan@gmail.com",
+  phone: "+8801999362745",
+  whatsapp: "8801999362745",
+  cv: { support: "cv/Mariyam_Bin_Ayan_Technical_Support_Engineer.pdf",
+        data:    "cv/Mariyam_Bin_Ayan_Data_Analyst.pdf" },
+  social: [
+    { icon:"fa-brands fa-linkedin-in", label:"LinkedIn",  url:"https://www.linkedin.com/in/i-h-ayan" },
+    { icon:"fa-brands fa-github",      label:"GitHub",    url:"https://github.com/ayan3279" },
+    { icon:"fa-brands fa-facebook-f",  label:"Facebook",  url:"https://facebook.com/ayan3279" },
+    { icon:"fa-brands fa-instagram",   label:"Instagram", url:"https://instagram.com/imran_hossain_ayan" },
+    { icon:"fa-brands fa-google-scholar", label:"Google Scholar", url:"https://scholar.google.com/citations?user=hpNZ9ioAAAAJ&hl=en" },
+    { icon:"fa-brands fa-researchgate", label:"ResearchGate", url:"https://www.researchgate.net/profile/Mariyam-Ayan" },
+    { icon:"fa-brands fa-whatsapp",    label:"WhatsApp",  url:"https://wa.me/8801999362745" },
+    { icon:"fa-solid fa-envelope",     label:"Email",     url:"mailto:mariyambinayan@gmail.com" }
+  ],
+  // Live URLs (leave "" to hide a button). The "Live products & sites" stat counts the non-empty ones.
+  links: {
+    safecore:    "https://safecore-store.vercel.app/",
+    bachelorhub: "https://bachelor-api.vercel.app/",
+    technexa:    "https://ayan3279.github.io/TechNexa/",
+    diginet:     "https://diginetcom.net/",
+    technexaca:  "https://technexaca.com/"
+  }
+};
+
+/* ================= ROLE-SPECIFIC CONTENT ================= */
+const ROLES = {
+  support: {
+    typed: ["Technical Support Engineer", "Network & NOC Operations", "IT Troubleshooting Specialist", "Telecom Soft Switch (VOS3000)"],
+    lead: "Technical Support Engineer with hands-on experience in IT support, network device configuration and telecom NOC operations. I diagnose hardware, software and connectivity issues fast, and back my work with SQL and Excel reporting.",
+    about: "Over the past two years I have kept office networks stable at EicraSoft, monitored A2P SMS traffic routes on 5G_SMS and VOS3000 soft switches in a 24/7 NOC at Tech Nexa, and built automated client reporting at Catalyst Solution. That mix means I can fix the problem and also explain it clearly with data.",
+    hlTitle: "What I bring to a support / NOC team",
+    hl: ["Switch and network device configuration; TCP/IP, DHCP and IP addressing","Live route monitoring on soft switch platforms (5G_SMS, VOS3000)","End-to-end office IT: hardware, software and connectivity issues","SQL and Excel for incident tracking and traffic reports","Built an internal work tool that is now widely used across Tech Nexa"],
+    focusSkills: ["support","net","telecom"],
+    focusJobs: ["eicra","nexa"]
+  },
+  data: {
+    typed: ["Data Analyst", "Advanced Excel & Power BI", "SQL Reporting", "ML Research Co-author"],
+    lead: "Data analyst with nearly two years of experience in client reporting (advanced Excel, Power BI), SQL and telecom NOC data. Co-author of 8 publications in machine learning, including two published datasets. I turn operational data into decisions.",
+    about: "At Catalyst Solution I delivered analysis and reports for multiple clients, cross-referencing datasets with INDEX-MATCH and automating formatting with macros. At Tech Nexa I used SQL to query and optimise the data behind traffic monitoring. My research covers dengue forecasting, autism, depression and cancer prediction, text compression and agricultural image datasets, published with IEEE, Elsevier and Taylor &amp; Francis.",
+    hlTitle: "What I bring to a data team",
+    hl: ["Advanced Excel: INDEX-MATCH, double INDEX-MATCH, lookups, macros","SQL querying and optimisation on live operational databases","Power BI and Excel dashboards for client-ready reporting","8 publications: IEEE, Elsevier, Taylor &amp; Francis, incl. 2 datasets"],
+    focusSkills: ["data","viz","prog"],
+    focusJobs: ["catalyst","nexa"]
+  }
+};
+
+const JOBS = [
+  { id:"eicra", title:"Technical Support Engineer", co:"EicraSoft Limited", when:"Jun 2026 – Sep 2026",
+    pts:["Configured and managed network switches and other networking devices to keep office connectivity reliable.","Ran day-to-day office IT, diagnosing and resolving hardware, software and network issues."],
+    tags:["Switch Configuration","Network Management","IT Support","Troubleshooting"] },
+  { id:"catalyst", title:"Data Artist (Associate)", co:"Catalyst Solution", when:"May 2025 – May 2026",
+    pts:["Delivered data analysis and reports for multiple clients across varied projects, using INDEX-MATCH and lookup functions to consolidate and cross-reference datasets accurately.","Automated repetitive reporting and formatting with Excel macros, producing consistent, client-ready deliverables."],
+    tags:["Advanced Excel","Macros / VBA","Reporting","Data Management"] },
+  { id:"nexa", title:"Technical Support Engineer (NOC)", co:"Tech Nexa", when:"Nov 2024 – May 2025",
+    pts:["Monitored and managed A2P SMS traffic routes on soft switch platforms (5G_SMS, VOS3000), maintaining route availability and message delivery.","Used SQL to query, analyse and optimise database operations behind traffic monitoring and reporting.",
+      "Built an <a class=\"in-link\" href=\"https://ayan3279.github.io/TechNexa/\" target=\"_blank\" rel=\"noopener\">internal work tool</a> to keep day-to-day operations efficient and fast. It is now widely used across the company.",
+      "Designed and launched company websites for Tech Nexa and its sister concern: <a class=\"in-link\" href=\"https://diginetcom.net/\" target=\"_blank\" rel=\"noopener\">diginetcom.net</a> and <a class=\"in-link\" href=\"https://technexaca.com/\" target=\"_blank\" rel=\"noopener\">technexaca.com</a>."],
+    tags:["NOC","VOS3000","A2P SMS","SQL","Web Development","Internal Tooling"] },
+  { id:"cf", title:"Team Leader & Founder", co:"Circuit Failure (student robotics team)", when:"Jun 2022 – Dec 2023",
+    pts:["Led a team that designed, built and sold robotics and embedded-systems projects to thesis students, including work for the AUST MPE Lab.","Exhibited at intra-university, inter-university and national innovation exhibitions."],
+    tags:["Leadership","Embedded Systems","Robotics","IoT"] }
+];
+
+const SKILLS = [
+  { id:"support", icon:"fa-solid fa-headset", name:"Technical Support", items:["Hardware Troubleshooting","Software Troubleshooting","Office IT Management","Technical Problem Solving"] },
+  { id:"net", icon:"fa-solid fa-network-wired", name:"Networking", items:["TCP/IP","DHCP","IP Address Configuration","Network Switch Configuration","Network Management","Connectivity Troubleshooting"] },
+  { id:"telecom", icon:"fa-solid fa-tower-broadcast", name:"Telecom & NOC", items:["Soft Switch: 5G_SMS","VOS3000","A2P SMS Routing","Route Monitoring","Network Operations"] },
+  { id:"data", icon:"fa-solid fa-table", name:"Data Analysis & Reporting", items:["Advanced Excel","INDEX-MATCH / Double INDEX-MATCH","Lookup Functions","Excel Macros","SQL","Data Management","Report Formatting"] },
+  { id:"viz", icon:"fa-solid fa-chart-pie", name:"Visualization", items:["Power BI","Excel Charts","Dashboards"] },
+  { id:"prog", icon:"fa-solid fa-code", name:"Programming & Web", items:["Python","C++","SQL","HTML / CSS / JavaScript","Tailwind CSS","Supabase","Vercel"] },
+  { id:"iot", icon:"fa-solid fa-microchip", name:"Embedded & IoT", items:["Embedded Systems","IoT","Robotics","Circuit Design"] }
+];
+
+const PROJECTS = [
+  { icon:"fa-solid fa-video", name:"SafeCore Store", k:"Founder · E-commerce · Since Aug 2026", ln:[["safecore","Visit live site"]],
+    p:"Founded and built an online store for CCTV and networking products, with a customer storefront and a mobile-first admin panel for orders and catalogue management." },
+  { icon:"fa-solid fa-house-user", name:"Bachelor Hub", k:"Web & Android app · Supabase · Vercel", ln:[["bachelorhub","Visit live site"]],
+    p:"A shared-living expense manager that tracks meals, bazar costs, utility bills and member dues, with separate admin and member roles." },
+  { icon:"fa-solid fa-gauge-high", name:"Tech Nexa Work Tool", k:"Internal tool · Built for Tech Nexa", ln:[["technexa","Open live demo"]],
+    p:"Built to keep day-to-day work at Tech Nexa efficient and fast. It is now widely used across the company." },
+  { icon:"fa-solid fa-globe", name:"Company Websites", k:"Web development · Tech Nexa group", ln:[["diginet","diginetcom.net"],["technexaca","technexaca.com"]],
+    p:"Designed and built official websites for Tech Nexa and its sister concern, including diginetcom.net and technexaca.com." },
+  { icon:"fa-solid fa-robot", name:"Humanoid Robot", k:"Embedded systems · Robotics",
+    p:"Designed and built a humanoid robot as part of team Circuit Failure, showcased at university innovation exhibitions." },
+  { icon:"fa-solid fa-hand", name:"4-DOF Mechanical Arm", k:"Embedded systems · Robotics",
+    p:"A four-degree-of-freedom robotic arm with programmable motion." },
+  { icon:"fa-solid fa-lightbulb", name:"IoT Home Automation", k:"IoT · Remote control",
+    p:"Smart-home system for controlling household appliances over IoT." },
+  { icon:"fa-solid fa-pen-nib", name:"CNC Drawing Machine", k:"Embedded systems · Fabrication",
+    p:"A CNC machine that turns digital drawings into pen drawings on paper." }
+];
+
+const PUBS = [
+  { y:"2025", cat:"Dataset", v:"Data in Brief (Elsevier) · Journal article", t:"A Comprehensive Annotated Image Dataset for Deep Learning Analysis of Eggplant Leaf Diseases", a:"Md. Asraful Sharker Nirob, Prayma Bishshash, <b>Mariyam Bin Ayan</b>, Tania Khatun, Shayla Sharmin, Md Zahid Hasan, Mohammad Shorif Uddin", url:"https://www.sciencedirect.com/science/article/pii/S2352340925008613", lt:"ScienceDirect" },
+  { y:"2025", cat:"Healthcare ML", v:"IEEE ECCE 2025 · Conference paper", t:"Early Detection of Autism Spectrum Disorder in Toddlers: A Fast and Efficient Machine Learning Approach", a:"Md. Atiqur Rahman, <b>Mariyam Bin Ayan</b>, Sajib Bin Mamun, Israt Jahan Payel, Md. Asraful Sharker Nirob", url:"https://www.researchgate.net/publication/391523449", lt:"Read paper" },
+  { y:"2025", cat:"Healthcare ML", v:"IEEE ECCE 2025 · Conference paper", t:"Clinical Laboratory Data-Based Bladder Cancer Prediction Using Machine Learning Approach", a:"Md. Atiqur Rahman, Israt Jahan Payel, <b>Mariyam Bin Ayan</b>, Md. Asraful Sharker Nirob, Sajib Bin Mamun", url:"https://ieeexplore.ieee.org/document/11013314", lt:"IEEE Xplore" },
+  { y:"2025", cat:"Healthcare ML", v:"Conference paper", t:"Predicting Dengue Fever Outbreaks Using Advanced Machine Learning and Deep Learning Models", a:"A K M Fazlul Kobir Siam, Md. Asraful Sharker Nirob, Prayma Bishshash, Apurba Ghosh, Mohammad Ashikuzzaman, <b>Mariyam Bin Ayan</b>", url:"https://scholar.google.com/scholar?q=%22Predicting+Dengue+Fever+Outbreaks+Using+Advanced+Machine+Learning+and+Deep+Learning+Models%22", lt:"Google Scholar" },
+  { y:"2024", cat:"Healthcare ML", v:"IEEE STI 2024 · Conference paper", t:"Depression Detection Approach Using Machine Learning Based on Sociodemographic and Psychosocial Factors", a:"Md. Atiqur Rahman, Sajib Bin Mamun, M. A. Omar Faruq, Mashreka Akter, Pranta Saha, <b>Mariyam Bin Ayan</b>", url:"https://www.computer.org/csdl/proceedings-article/sti/2024/10951083/25Pkj4LhH6U", lt:"IEEE CSDL" },
+  { y:"2024", cat:"Algorithms", v:"IEEE STI 2024 · Conference paper", t:"A Novel Approach to Select an Optimal Text Compression Method Based on Application", a:"Md. Atiqur Rahman, Md. Asraful Sharker Nirob, Mashreka Akter, <b>Mariyam Bin Ayan</b>, Israt Jahan Payel", url:"https://doi.org/10.1109/STI64222.2024.10951134", lt:"DOI" },
+  { y:"2024", cat:"Dataset", v:"Mendeley Data · Dataset", t:"Eggplant Dataset: A Comprehensive Dataset for Agricultural Research and Disease Detection", a:"Md. Asraful Sharker Nirob, Prayma Bishshash, <b>Mariyam Bin Ayan</b>, Tania Khatun, Mohammad Shorif Uddin", url:"https://data.mendeley.com/datasets/5drkk544k8/1", lt:"Mendeley Data" },
+  { y:"2024", cat:"IoT", v:"Taylor &amp; Francis (CRC Press) · Book chapter", t:"IoT-LAB: A Design of IoT Based Secure Smart Lab", a:"G. Rabbany, Md. Shamsuzzaman, <b>M. B. Ayan</b>, Md. Rafiqul, A. Hossen, Md. H. Kabir", url:"https://www.taylorfrancis.com/chapters/edit/10.1201/9781003587392-69/design-iot-based-secure-smart-lab-rabbany-md-miah-ayan-md-islam-hossen-md-kabir", lt:"Taylor &amp; Francis" }
+];
+
+/* ================= RENDER ================= */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const store = { get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}} };
+
+$("#jobs").innerHTML = JOBS.map(j => `<article class="job card reveal" data-id="${j.id}">
+  <div class="jh"><h3>${j.title}</h3><span class="when">${j.when}</span></div>
+  <div class="co">${j.co}</div><ul>${j.pts.map(p=>`<li>${p}</li>`).join("")}</ul>
+  <div class="tags">${j.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div></article>`).join("");
+
+$("#proj").innerHTML = PROJECTS.map(p => {
+  const links = (p.ln||[]).filter(([k])=>CONFIG.links[k]);
+  return `<article class="proj card reveal"><div class="pico"><i class="${p.icon}"></i></div>
+  <h3>${p.name}${links.length?'<span class="live">LIVE</span>':''}</h3><div class="k">${p.k}</div><p>${p.p}</p>
+  ${links.length?`<div class="plinks">${links.map(([k,l])=>`<a class="plink" href="${CONFIG.links[k]}" target="_blank" rel="noopener">${l} <i class="fa-solid fa-arrow-up-right-from-square"></i></a>`).join("")}</div>`:''}</article>`;
+}).join("");
+
+const cats = ["All", ...new Set(PUBS.map(p=>p.cat))];
+$("#pubf").innerHTML = cats.map((c,i)=>`<button class="${i?'':'on'}" data-c="${c}">${c} <span style="opacity:.6">${c==="All"?PUBS.length:PUBS.filter(p=>p.cat===c).length}</span></button>`).join("");
+function renderPubs(c){
+  $("#pubs").innerHTML = PUBS.filter(p=>c==="All"||p.cat===c).map(p=>`<article class="pub card"><span class="yr">${p.y}</span>
+   <div><h3>${p.t}</h3><div class="ven">${p.v}</div><div class="au">${p.a}</div></div>${p.url?`<a href="${p.url}" target="_blank" rel="noopener">${p.lt} <i class="fa-solid fa-arrow-up-right-from-square"></i></a>`:'<span class="tag">'+p.cat+'</span>'}</article>`).join("");
+}
+$("#pubf").addEventListener("click", e => { const b=e.target.closest("button"); if(!b)return; $$("#pubf button").forEach(x=>x.classList.toggle("on",x===b)); renderPubs(b.dataset.c); });
+renderPubs("All");
+
+const socHTML = CONFIG.social.map(s=>`<a href="${s.url}" target="_blank" rel="noopener" aria-label="${s.label}" title="${s.label}"><i class="${s.icon}"></i></a>`).join("");
+$("#socHero").innerHTML = socHTML; $("#socContact").innerHTML = socHTML;
+$("#cEmail").textContent = CONFIG.email; $("#cEmail").href = "mailto:"+CONFIG.email;
+$("#cPhone").textContent = CONFIG.phone.replace(/(\+880)(\d{4})(\d+)/,"$1 $2-$3"); $("#cPhone").href = "tel:"+CONFIG.phone;
+$("#cWa").href = "https://wa.me/"+CONFIG.whatsapp;
+$("#yr").textContent = new Date().getFullYear();
+
+/* ---- typed effect ---- */
+let tTimer, tWords=[], tw=0, tc=0, del=false;
+function typeLoop(){
+  const w = tWords[tw]; tc += del?-1:1; $("#typed").textContent = w.slice(0,tc);
+  let d = del?40:85;
+  if(!del && tc===w.length){ d=1600; del=true; } else if(del && tc===0){ del=false; tw=(tw+1)%tWords.length; d=350; }
+  tTimer = setTimeout(typeLoop,d);
+}
+
+/* ---- role switch ---- */
+function setRole(r){
+  const R = ROLES[r]; if(!R) return;
+  $$(".switch button").forEach(b=>{b.classList.toggle("on",b.dataset.role===r);b.setAttribute("aria-selected",b.dataset.role===r)});
+  $$("[data-r]").forEach(el=>{ const v=R[el.dataset.r]; el.innerHTML = Array.isArray(v)? v.map(x=>`<li>${x}</li>`).join("") : v; });
+  $("#cvBtn").href = CONFIG.cv[r];
+  $("#cvBtn span").textContent = r==="data" ? "Download Data Analyst CV" : "Download Tech Support CV";
+  const order = [...SKILLS].sort((a,b)=> (R.focusSkills.includes(b.id)) - (R.focusSkills.includes(a.id)));
+  $("#skills-grid").innerHTML = order.map(s=>{ const f=R.focusSkills.includes(s.id);
+    return `<div class="sk card ${f?'focus':''} reveal in"><h3><i class="${s.icon}"></i>${s.name}${f?'<span class="prim">CORE</span>':''}</h3><div class="chips">${s.items.map(i=>`<span class="chip">${i}</span>`).join("")}</div></div>`; }).join("");
+  $$(".job").forEach(j=>{ const f=R.focusJobs.includes(j.dataset.id); j.classList.toggle("focus",f); j.classList.toggle("dim",!f && j.dataset.id!=="cf"); });
+  const sel = $("#cform select"); if(sel) sel.selectedIndex = r==="data"?1:0;
+  clearTimeout(tTimer); tWords=R.typed; tw=0; tc=0; del=false; typeLoop();
+  store.set("role",r);
+}
+$$(".switch button").forEach(b=>b.addEventListener("click",()=>setRole(b.dataset.role)));
+const qRole = new URLSearchParams(location.search).get("role");
+setRole(qRole==="data"||qRole==="support" ? qRole : (store.get("role")||"support"));
+
+/* ---- theme ---- */
+function setTheme(t){ document.documentElement.dataset.theme=t; $("#themeBtn i").className = t==="dark"?"fa-solid fa-sun":"fa-solid fa-moon"; store.set("theme",t); }
+setTheme(store.get("theme") || (matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));
+$("#themeBtn").onclick = () => setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+
+/* ---- menu, active link, back to top ---- */
+$("#menuBtn").onclick = () => $("#links").classList.toggle("open");
+$$("#links a").forEach(a=>a.onclick=()=>$("#links").classList.remove("open"));
+const secs = $$("section[id]");
+addEventListener("scroll", () => {
+  const y = scrollY + 120; let cur="";
+  secs.forEach(s=>{ if(s.offsetTop<=y) cur=s.id; });
+  $$("#links a").forEach(a=>a.classList.toggle("active", a.getAttribute("href")==="#"+cur));
+  $("#toTop").classList.toggle("show", scrollY>600);
+},{passive:true});
+$("#toTop").onclick = () => scrollTo({top:0,behavior:"smooth"});
+
+/* ---- reveal + counters ---- */
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; e.target.classList.add("in");
+  e.target.querySelectorAll("[data-count]").forEach(n=>{ const end=+n.dataset.count, suf=n.dataset.suf||""; let i=0; const st=setInterval(()=>{ n.textContent=(++i)+suf; if(i>=end) clearInterval(st); }, 900/end); });
+  io.unobserve(e.target); }),{threshold:.12});
+$$(".reveal").forEach(el=>io.observe(el));
+
+/* ---- interactive stats ---- */
+const goJob = id => { const el=$(`.job[data-id="${id}"]`); if(!el) return; el.scrollIntoView({behavior:"smooth",block:"center"}); el.classList.add("flash"); setTimeout(()=>el.classList.remove("flash"),1500); };
+const goPubs = c => { const b=$(`#pubf button[data-c="${c}"]`); if(b) b.click(); $("#research").scrollIntoView({behavior:"smooth"}); };
+const SPAN = 23; // months from Nov 2024 to Sep 2026
+const BARS = [
+  { id:"nexa", l:"Tech Nexa", t:"Nov 2024 – May 2025", s:0, w:7, d:"7 mo" },
+  { id:"catalyst", l:"Catalyst Solution", t:"May 2025 – May 2026", s:6, w:13, d:"13 mo" },
+  { id:"eicra", l:"EicraSoft", t:"Jun 2026 – Sep 2026", s:19, w:4, d:"4 mo" }
+];
+const LIVE = [
+  ["safecore","SafeCore Store","fa-solid fa-video","E-commerce"],
+  ["bachelorhub","Bachelor Hub","fa-solid fa-house-user","Expense app"],
+  ["technexa","Tech Nexa Work Tool","fa-solid fa-gauge-high","Internal tool"],
+  ["diginet","diginetcom.net","fa-solid fa-globe","Company website"],
+  ["technexaca","technexaca.com","fa-solid fa-globe","Company website"]
+].filter(x=>CONFIG.links[x[0]]);
+const STAT_INFO = {
+  exp: () => `<h3>Hands-on experience since Nov 2024</h3><div class="sub">Tap a bar to jump to that role.</div><div class="bars">${BARS.map(b=>`<div class="br"><div>${b.l}<small>${b.t}</small></div><div class="trk"><button class="fill" data-job="${b.id}" style="left:${b.s/SPAN*100}%;width:${b.w/SPAN*100}%" aria-label="${b.l}, ${b.t}">${b.d}</button></div></div>`).join("")}<div class="axis"><span></span><div><span>Nov 2024</span><span>Sep 2026</span></div></div></div>`,
+  co: () => `<h3>Three industries, one skill set</h3><div class="sub">Tap a company to see what I did there.</div>${[["nexa","Tech Nexa","Telecom NOC","fa-solid fa-tower-broadcast"],["catalyst","Catalyst Solution","Data &amp; reporting","fa-solid fa-chart-column"],["eicra","EicraSoft Limited","IT &amp; networking","fa-solid fa-network-wired"]].map(c=>`<button class="lk" data-job="${c[0]}"><i class="${c[3]}"></i>${c[1]} <small>${c[2]}</small></button>`).join("")}`,
+  pub: () => { const cs=[...new Set(PUBS.map(p=>p.cat))]; return `<h3>Published with IEEE, Elsevier and Taylor &amp; Francis</h3><div class="sub">Tap a topic to filter the papers below.</div>${cs.map(c=>`<button class="lk" data-pub="${c}"><i class="fa-solid fa-file-lines"></i>${c} <b>${PUBS.filter(p=>p.cat===c).length}</b></button>`).join("")}<button class="lk" data-pub="All"><i class="fa-solid fa-layer-group"></i>See all <b>${PUBS.length}</b></button>`; },
+  live: () => `<h3>Things you can open and use right now</h3><div class="sub">Every one of these is live.</div>${LIVE.map(l=>`<a class="lk" href="${CONFIG.links[l[0]]}" target="_blank" rel="noopener"><i class="${l[2]}"></i>${l[1]} <small>${l[3]}</small><i class="fa-solid fa-arrow-up-right-from-square"></i></a>`).join("")}`
+};
+(() => {
+  const sd = $("#sdet"); let open = null;
+  const liveStat = $('.stat[data-k="live"] .n'); if(liveStat) liveStat.dataset.count = LIVE.length;
+  const pubStat = $('.stat[data-k="pub"] .n'); if(pubStat) pubStat.dataset.count = PUBS.length;
+  $$(".stat").forEach(b=>b.addEventListener("click",()=>{
+    const k=b.dataset.k, same = open===k; open = same?null:k;
+    $$(".stat").forEach(x=>{ const on=x===b&&!same; x.classList.toggle("on",on); x.setAttribute("aria-expanded",on); });
+    if(same){ sd.hidden=true; return; }
+    sd.innerHTML = STAT_INFO[k](); sd.hidden=false; sd.style.animation="none"; sd.offsetHeight; sd.style.animation="";
+  }));
+  sd.addEventListener("click",e=>{
+    const j=e.target.closest("[data-job]"), p=e.target.closest("[data-pub]");
+    if(j) goJob(j.dataset.job); else if(p) goPubs(p.dataset.pub);
+  });
+})();
+
+/* ---- copy buttons ---- */
+$$(".copy").forEach(b=>b.addEventListener("click", async ()=>{
+  const v = b.dataset.copy==="email"?CONFIG.email:CONFIG.phone;
+  try{ await navigator.clipboard.writeText(v); b.textContent="Copied!"; }catch(e){ b.textContent=v; }
+  setTimeout(()=>b.textContent="Copy",1800);
+}));
+
+/* ---- contact form: sends straight to your inbox via Web3Forms (falls back to the email app if no key) ---- */
+$("#cform").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const form=e.target, f=new FormData(form), btn=form.querySelector("button[type=submit]"), msg=$("#fmsg");
+  const subject = `${f.get("topic")} — ${f.get("name")}${f.get("company")?" ("+f.get("company")+")":""}`;
+  if(!CONFIG.formKey){
+    const body = `${f.get("message")}\n\n— ${f.get("name")}\n${f.get("email")}${f.get("company")?"\n"+f.get("company"):""}`;
+    location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    msg.textContent = `Your email app should open now. If it doesn't, write to ${CONFIG.email}.`; return;
+  }
+  f.append("access_key",CONFIG.formKey); f.append("subject",subject); f.append("from_name","Portfolio contact form");
+  btn.disabled=true; msg.style.color=""; msg.textContent="Sending…";
+  try{
+    const r = await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{Accept:"application/json"},body:f});
+    const j = await r.json();
+    if(!j.success) throw new Error(j.message||"failed");
+    msg.textContent="Thank you! Your message was sent. I'll reply soon."; form.reset();
+  }catch(err){
+    msg.style.color="var(--warn)"; msg.textContent=`Could not send right now. Please email me at ${CONFIG.email}.`;
+  }
+  btn.disabled=false;
+});
+</script>
 </body>
 </html>
